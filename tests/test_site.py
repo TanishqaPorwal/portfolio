@@ -34,18 +34,22 @@ class PortfolioSiteTests(unittest.TestCase):
     def setUpClass(cls):
         cls.index = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.styles = (ROOT / "styles.css").read_text(encoding="utf-8")
-        cls.script = (ROOT / "script.js").read_text(encoding="utf-8")
+        cls.script = (ROOT / "main.js").read_text(encoding="utf-8")
+        cls.content = (ROOT / "content.js").read_text(encoding="utf-8")
         cls.parser = PortfolioParser()
         cls.parser.feed(cls.index)
 
     def test_required_sections_exist(self):
-        self.assertTrue({"home", "about", "work", "contact"}.issubset(self.parser.ids))
+        self.assertTrue({"about", "experience", "projects", "education", "skills", "life", "contact"}.issubset(self.parser.ids))
 
     def test_local_assets_are_present(self):
         self.assertIn("styles.css", self.parser.stylesheets)
-        self.assertIn("script.js", self.parser.scripts)
+        self.assertIn("content.js", self.parser.scripts)
+        self.assertIn("main.js", self.parser.scripts)
         self.assertTrue((ROOT / "styles.css").is_file())
-        self.assertTrue((ROOT / "script.js").is_file())
+        self.assertTrue((ROOT / "main.js").is_file())
+        for asset in ("assets/images/headshot.jpg", "assets/docs/resume.pdf", "assets/logos/cmu-logo.png", "assets/logos/tcs-logo.png", "assets/logos/aitglobal-logo.png", "assets/logos/medicaps-logo.png", "assets/projects/safesure.svg"):
+            self.assertTrue((ROOT / asset).is_file(), asset)
 
     def test_navigation_targets_are_valid(self):
         internal_links = [link[1:] for link in self.parser.links if link.startswith("#")]
@@ -56,15 +60,17 @@ class PortfolioSiteTests(unittest.TestCase):
         self.assertRegex(self.styles, r"@media\s*\(max-width:\s*\d+px\)")
         self.assertIn("prefers-reduced-motion", self.styles)
         self.assertIn('aria-label="Toggle navigation"', self.index)
-        self.assertIn('type="email"', self.index)
+        self.assertIn('role="status"', self.index)
 
     def test_interactions_are_progressively_enhanced(self):
         self.assertIn("IntersectionObserver", self.script)
         self.assertIn("aria-expanded", self.script)
-        self.assertRegex(self.script, r"addEventListener\(['\"]submit['\"]")
+        self.assertIn("pointerdown", self.script)
+        self.assertIn("navigator.clipboard", self.script)
 
     def test_page_has_no_placeholder_content(self):
         self.assertNotRegex(self.index, re.compile(r"lorem ipsum|placeholder", re.I))
+        self.assertNotRegex(self.content, re.compile(r"lorem ipsum|placeholder", re.I))
 
 
 if __name__ == "__main__":
