@@ -20,7 +20,6 @@ const renderExperience = () => {
   const container = $("#experience-list");
   container.innerHTML = content.experience.map((role, index) => `
     <article class="timeline-card reveal" data-index="${index}">
-      <div class="timeline-marker" aria-hidden="true"></div>
       <div class="timeline-logo-wrap">
         <img src="${role.logo}" alt="${escapeHtml(role.logoAlt)}" width="88" height="88" loading="lazy">
       </div>
@@ -217,10 +216,8 @@ const growEasterEgg = () => {
   window.setTimeout(() => toast.classList.remove("show"), 2800);
 };
 
-let heroSproutTaps = 0;
 $("#hero-sprout").addEventListener("click", () => {
-  heroSproutTaps += 1;
-  if (heroSproutTaps >= 5) growEasterEgg();
+  growEasterEgg();
 });
 window.addEventListener("keydown", (event) => {
   if (event.key.toLowerCase() === "g" && event.target.tagName !== "INPUT") {

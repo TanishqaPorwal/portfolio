@@ -72,6 +72,19 @@ class PortfolioSiteTests(unittest.TestCase):
         self.assertNotRegex(self.index, re.compile(r"lorem ipsum|placeholder", re.I))
         self.assertNotRegex(self.content, re.compile(r"lorem ipsum|placeholder", re.I))
 
+    def test_requested_content_corrections_are_applied(self):
+        self.assertEqual(self.content.count('title: "Safesure"'), 1)
+        self.assertNotIn("Product Idea Workbook", self.content)
+        self.assertIn('logo: "assets/logos/medicaps-logo.png"', self.content)
+        self.assertNotIn('logo: "assets/logos/medicaps.png"', self.content)
+
+    def test_plant_and_contact_interactions_use_the_requested_theme(self):
+        self.assertIn('"#hero-sprout"', self.script)
+        self.assertNotIn("heroSproutTaps", self.script)
+        self.assertIn("transform-origin: bottom center", self.styles)
+        self.assertIn("background: var(--blue)", self.styles)
+        self.assertIn(".contact { color: var(--ink); background: var(--blue); }", self.styles)
+
 
 if __name__ == "__main__":
     unittest.main()

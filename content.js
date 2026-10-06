@@ -59,16 +59,6 @@ window.portfolioContent = {
       image: "assets/projects/safesure.svg",
       imageAlt: "Safesure project concept monogram",
       imageClass: "project-image-fallback"
-    },
-    {
-      title: "Product Idea Workbook",
-      eyebrow: "Product thinking · 2026",
-      description: "A structured product idea workbook that maps customer outcomes, use cases, and market opportunity.",
-      status: "Completed",
-      tools: ["Figma", "PDF"],
-      image: "assets/projects/Tanishqa Porwal Product Idea Workbook.pdf",
-      imageAlt: "Product idea workbook PDF",
-      imageClass: "project-file"
     }
   ],
   education: [
@@ -83,7 +73,7 @@ window.portfolioContent = {
     },
     {
       school: "Medi-Caps University",
-      logo: "assets/logos/medicaps.png",
+      logo: "assets/logos/medicaps-logo.png",
       logoAlt: "Medi-Caps University logo",
       degree: "B.Tech in Computer Science and Engineering",
       location: "Indore, India",

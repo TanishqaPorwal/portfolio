@@ -128,7 +128,7 @@ h2 em { color: var(--coral); font-style: normal; }
 .garden-label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
 .sprout-button { padding: .9rem 1.2rem; border: 0; border-radius: 999px; color: var(--ink); background: var(--lime); cursor: pointer; font-weight: 700; }
 .plant { width: 180px; height: 185px; position: relative; }
-.plant i { position: absolute; bottom: 20px; left: 50%; width: 3px; height: 100px; background: var(--lime); transform-origin: bottom; }
+.plant i { position: absolute; bottom: 20px; left: 50%; width: 3px; height: 100px; background: var(--lime); transform-origin: bottom center; }
 .plant i::before, .plant i::after { content: ""; position: absolute; width: 50px; height: 24px; background: var(--lime); border-radius: 100% 0 100% 0; }
 .plant i::before { left: -46px; top: 42px; transform: rotate(-28deg); }
 .plant i::after { right: -46px; top: 42px; transform: scaleX(-1) rotate(-28deg); }
@@ -145,17 +145,17 @@ h2 em { color: var(--coral); font-style: normal; }
 .garden-card.active .plant i:nth-child(5) { animation-delay: .32s; }
 .garden-card.active .plant i:nth-child(6) { animation-delay: .4s; }
 
-.contact { color: var(--paper); background: var(--coral); }
+.contact { color: var(--ink); background: var(--blue); }
 .contact-wrap { max-width: 1100px; }
 .contact .eyebrow span { background: var(--ink); }
-.contact h2 em { color: var(--lime); }
+.contact h2 em { color: var(--ink); }
 .contact-details { margin-top: 4rem; display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: end; }
-.contact-details > p { color: rgba(255,255,255,.8); line-height: 1.7; }
+.contact-details > p { color: rgba(16,21,31,.72); line-height: 1.7; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 .contact-email { width: 100%; padding-bottom: .5rem; display: flex; justify-content: space-between; border-bottom: 2px solid var(--ink); font-family: var(--display); font-size: clamp(1.15rem, 2.3vw, 2rem); font-weight: 700; }
 .copy-button { padding: .8rem 1rem; border: 1px solid var(--ink); border-radius: 999px; background: transparent; cursor: pointer; font-weight: 700; }
 .copy-status { font-size: .8rem; font-weight: 700; }
-.social-row { margin-top: 5rem; padding-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 2rem; border-top: 1px solid rgba(16,21,31,.25); font-size: .8rem; font-weight: 600; }
+.social-row { margin-top: 5rem; padding-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 2rem; border-top: 1px solid rgba(16,21,31,.35); font-size: .8rem; font-weight: 600; }
 .social-row > span { margin-left: auto; }
 .site-footer { min-height: 110px; padding: 2rem clamp(1.25rem, 6vw, 6.5rem); display: flex; align-items: center; justify-content: space-between; color: var(--paper); background: var(--ink); font-size: .75rem; }
 .site-footer p { color: #9ca4b0; }
