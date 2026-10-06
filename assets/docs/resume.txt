@@ -1,0 +1,48 @@
+TANISHQA PORWAL
+Software Engineer
+Pittsburgh, USA | Indore, India
+Email: tanishqaporwal12@gmail.com
+
+OBJECTIVE
+Software engineer with 3 years of experience translating customer and business needs into technical product solutions, now deepening product management and technical business skills through graduate studies at Carnegie Mellon University.
+
+EDUCATION
+Carnegie Mellon University | Pittsburgh, USA
+MS in Information Systems Management
+Aug 2026 – Dec 2027
+Relevant coursework: Product Management Essentials, Database Management, Python for Soft Dev, Economic Analysis, Negotiation, Stats for IT Manager.
+
+Medi-Caps University | Indore, India
+B.Tech in Computer Science and Engineering | GPA: 3.98
+Aug 2019 – May 2023
+Specialization in cloud computing and information security.
+
+EXPERIENCE
+Tata Consultancy Services | Assistant System Engineer | Nov 2023 – Jun 2026
+- Led the identity platform migration off an outage-prone third-party vendor, securing zero-downtime access and reducing authentication latency by 20%.
+- Orchestrated the Java 17 migration across two core applications and aligned SIT and UAT testing to deliver a zero-downtime release.
+- Led a full OpenSAML 2.x to 5.x migration using Microsoft Copilot and structured documentation.
+- Integrated automatic file-upload threat scanning and permission controls, eliminating file-based malware risks for BoardApp.
+- Streamlined meeting access with date-range filtering, reducing search friction across hundreds of meeting records.
+
+AIT Global Inc | DevOps Intern | Jan 2023 – Apr 2023
+- Monitored cloud infrastructure with Zabbix and configured automated alerts for proactive issue detection.
+- Implemented a blue-green deployment strategy with AWS CodePipeline, achieving zero-downtime releases with rollback capability.
+
+PROJECTS
+Product Management Project — Fall 2026
+- Defined actor, job-to-be-done, and data-backed customer outcomes for an elder-focused digital fraud protection concept.
+- Researched FBI/IC3 fraud data and mapped the current-state customer journey across six stages.
+- Identified use cases, market segmentation, competitive landscape, and positioning opportunity.
+
+SKILLS
+Technical: Python, Java, Spring Boot, C++, JavaScript, Jenkins, AWS, Git, REST APIs, system design, cloud computing.
+Product and process: Agile/Scrum, Jira, Confluence, PRD writing, user research, competitive analysis, stakeholder management.
+Data and design: SQL, PostgreSQL, Oracle DB, Figma, Canva, Excel, Pivot Tables.
+Certifications: Introduction to User Experience Design; SQL for Data Science by UC Davis.
+
+LEADERSHIP
+Google Developer Student Clubs (GDSC)
+- Selected among 300 nationwide leads to found a GDSC chapter.
+- Recruited and led a 40+ member cross-functional team spanning engineering, design, and operations.
+- Spearheaded a 200+ attendee hackathon from design and scoping through sponsor funding and college administration alignment.
