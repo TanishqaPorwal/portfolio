@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { nav } from "@/content/site";
 
 export default function Nav() {
@@ -10,17 +11,29 @@ export default function Nav() {
 
   // Highlight the section currently in the middle of the viewport.
   useEffect(() => {
-    const sections = nav
-      .map((n) => document.querySelector<HTMLElement>(n.href))
-      .filter((el): el is HTMLElement => el !== null);
-
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+        for (const e of entries) if (e.isIntersecting) setActive(`/#${e.target.id}`);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    sections.forEach((s) => io.observe(s));
+
+    // Re-bind whenever the page content changes (client-side navigation
+    // between the homepage and case-study pages keeps this layout mounted).
+    let bound: HTMLElement[] = [];
+    const bind = () => {
+      const sections = nav
+        .map((n) => document.getElementById(n.href.split("#")[1] ?? ""))
+        .filter((el): el is HTMLElement => el !== null);
+      if (sections.length === bound.length && sections.every((s, i) => s === bound[i])) return;
+      io.disconnect();
+      sections.forEach((s) => io.observe(s));
+      bound = sections;
+      if (sections.length === 0) setActive("");
+    };
+    bind();
+    const mo = new MutationObserver(bind);
+    mo.observe(document.body, { childList: true, subtree: true });
 
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
@@ -30,6 +43,7 @@ export default function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       io.disconnect();
+      mo.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -41,9 +55,9 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1040px] items-center justify-between px-6">
-        <a href="#top" className="font-mono text-sm font-medium tracking-tight text-ink">
+        <Link href="/" className="font-mono text-sm font-medium tracking-tight text-ink">
           tanishqa<span className="text-green">.</span>porwal
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex gap-8">

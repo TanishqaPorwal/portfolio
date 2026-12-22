@@ -36,11 +36,25 @@ export default function RevealObserver() {
       });
     };
 
-    scan();
+    // Start only after the page has loaded and the browser is idle, so React
+    // has finished hydrating. Adding classes to server-rendered elements before
+    // hydration causes a mismatch warning.
     const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      scan();
+      mo.observe(document.body, { childList: true, subtree: true });
+    };
+    const idle = () =>
+      "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 500 }) : setTimeout(start, 50);
+
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
 
     return () => {
+      window.removeEventListener("load", idle);
       io.disconnect();
       mo.disconnect();
     };

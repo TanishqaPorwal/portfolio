@@ -30,17 +30,17 @@ export const about = {
     {
       verb: "Product",
       text: "Scrum, user stories, PRDs and success metrics, most recently for SafeSure.",
-      href: "#projects",
+      href: "/#projects",
     },
     {
       verb: "Engineering",
       text: "Java 17, OpenSAML and authentication migrations across enterprise apps.",
-      href: "#experience",
+      href: "/#experience",
     },
     {
       verb: "Forward deployed",
       text: "Stakeholder requests turned into shipped fixes, like faster record search for Company Secretaries.",
-      href: "#experience",
+      href: "/#experience",
     },
   ],
   paragraphs: [
@@ -139,17 +139,45 @@ export const experience = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// Projects
+// A project with `sections` gets its own case-study page at /projects/<slug>.
+// A project with `customPage: true` has a hand-built page (see app/projects).
+// ---------------------------------------------------------------------------
+
+export type Block =
+  | { type: "p"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "list"; items: { lead?: string; text: string }[] }
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+      caption?: string;
+      dark?: boolean;
+    };
+
+export type CaseSection = { heading: string; blocks: Block[] };
+
 export type Project = {
   slug: string;
   title: string;
   tagline: string;
   overview: string;
-  why?: string;
-  tools: string[];
-  image?: string;
+  tags: string[];
+  /** Image shown on the homepage card (cropped to fill). */
+  cardImage?: string;
+  /** Darker panel behind the card image, for dark screenshots. */
+  cardDark?: boolean;
   link?: { label: string; href: string };
   status?: string;
   tint: Tint;
+  /** Facts shown under the title on the case-study page. */
+  meta?: { label: string; value: string }[];
+  sections?: CaseSection[];
+  customPage?: boolean;
 };
 
 export const projects: Project[] = [
@@ -158,26 +186,248 @@ export const projects: Project[] = [
     title: "Postmortem-ai",
     tagline: "AI product · Solo build",
     overview:
-      "An AI tool that turns an incident Slack thread into a structured postmortem draft that cites its sources and flags an unconfirmed root cause instead of guessing. A second part mines past postmortems for recurring causes, so engineering leaders can see where reliability work will pay off most.",
-    // Drafted from docs/PRD.md in the postmortem-ai repo. TODO: confirm wording.
-    why: "Postmortems get written after the incident, when responders have moved on, by scrolling back through hundreds of Slack messages full of early wrong guesses. A generic AI summary makes that worse, because it sounds confident even when the facts are unclear. I wanted a drafter whose every claim can be checked against its source.",
-    tools: ["Python", "Claude API", "Streamlit", "Pandas", "Plotly"],
-    image: undefined, // TODO: screenshot in /public/images/projects/
+      "When an app goes down, the fix is only half the work. Someone still has to dig through hundreds of messy chat messages to explain what happened. I built an AI tool that does that digging. It shows where every sentence came from, and it says so when it isn't sure.",
+    tags: ["Python", "Claude API", "Streamlit", "Evals"],
+    cardImage: undefined, // TODO: screenshot in /public/images/projects/
     link: { label: "GitHub", href: "https://github.com/TanishqaPorwal/postmortem-ai" },
     status: "In progress",
     tint: "jitterbug",
+    meta: [
+      { label: "Type", value: "Solo build" },
+      { label: "Users", value: "On-call engineers, engineering leaders" },
+      { label: "Status", value: "In progress" },
+    ],
+    sections: [
+      {
+        heading: "Why I built it",
+        blocks: [
+          {
+            type: "p",
+            text: "When something breaks at a tech company, engineers jump into a Slack channel and start guessing. Most of those guesses turn out to be wrong. Once the problem is fixed, someone has to write a postmortem: a short report on what broke, why, and how to stop it happening again.",
+          },
+          {
+            type: "p",
+            text: "Writing it is slow and painful. You scroll back through hundreds of messages, rebuild the timeline and work out which guess was actually right. Usually you're doing this the next day, while dealing with something else urgent.",
+          },
+          {
+            type: "p",
+            text: "There's a second problem. Companies end up with hundreds of these reports, but almost nobody reads them together. So the same kinds of failure keep happening, and nobody notices the pattern.",
+          },
+          {
+            type: "p",
+            text: "I wanted to know if AI could help with both problems without making things up. In incident reports, a confident wrong answer is worse than no answer.",
+          },
+        ],
+      },
+      {
+        heading: "What it does",
+        blocks: [
+          { type: "p", text: "Postmortem-ai has two parts." },
+          { type: "h3", text: "1. The Drafter, for engineers" },
+          {
+            type: "p",
+            text: "You paste in an incident's Slack conversation and get a first draft of the postmortem: a summary, a timeline, the root cause, customer impact and action items.",
+          },
+          {
+            type: "list",
+            items: [
+              {
+                lead: "Every sentence shows its source.",
+                text: "Click any line and it highlights the exact message it came from, so you can check it in seconds.",
+              },
+              {
+                lead: "It doesn't guess.",
+                text: "If the team never confirmed the cause, the draft marks it \"unconfirmed\" with a warning instead of presenting an early guess as fact.",
+              },
+              {
+                lead: "It never publishes on its own.",
+                text: "It's always a draft, and the engineer stays in charge.",
+              },
+            ],
+          },
+          { type: "h3", text: "2. The Pattern Miner, for engineering leaders" },
+          {
+            type: "p",
+            text: "I fed it 50 real public postmortems from companies like AWS, Google, GitHub and Cloudflare. It pulled out the same few facts from each one: what caused it, how it was spotted and how long it lasted. A dashboard then shows the patterns and gives three plain-language recommendations, each backed by numbers.",
+          },
+        ],
+      },
+      {
+        heading: "How I tested it without company data",
+        blocks: [
+          { type: "p", text: "I didn't have access to any real company's incidents, so I made my own:" },
+          {
+            type: "list",
+            items: [
+              {
+                lead: "Fake incidents.",
+                text: "I wrote messy Slack conversations full of wrong guesses and side chatter, each with a known \"right answer\" to check against.",
+              },
+              {
+                lead: "Real incidents.",
+                text: "I ran a sample app, broke it on purpose and had friends debug it live in Slack without telling them the cause.",
+              },
+              {
+                lead: "A labeled answer key.",
+                text: "I labeled 30 postmortems by hand so I could score how accurate the AI was.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Tools",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              { lead: "Python:", text: "the main language" },
+              {
+                lead: "Claude API:",
+                text: "the AI that writes drafts and pulls out facts, using structured JSON output",
+              },
+              { lead: "Streamlit + Plotly:", text: "the web app and the dashboard charts" },
+              { lead: "pandas:", text: "working with the data" },
+              {
+                lead: "OpenTelemetry Demo + Docker:",
+                text: "a sample app I broke on purpose to create real incidents",
+              },
+              { lead: "Slack:", text: "where friends debugged the live incidents" },
+              { lead: "Streamlit Community Cloud:", text: "hosting" },
+            ],
+          },
+        ],
+      },
+    ],
   },
   {
     slug: "safesure",
     title: "SafeSure",
     tagline: "Product management · Carnegie Mellon",
     overview:
-      "An Android scam-protection product for seniors. Starting from $7.75B in reported elder fraud losses, I mapped customer journeys and competitors, then defined an MVP with 6 functional and 15 non-functional requirements, success metrics such as 95% classification accuracy, and an end-to-end message-scanning workflow.",
-    why: undefined, // TODO: why I built it
-    tools: ["Figma", "Google AI Studio", "PRD", "System design"],
-    image: undefined, // TODO: screenshot
-    link: undefined, // TODO: "View project" link
+      "A product concept for an Android app that adds a green, yellow or red banner to any text message with a link or a file, inside the Messages app older adults already use. I took it from customer research to a full business case, and recommended not investing as planned.",
+    tags: ["Product strategy", "Financial model", "Go to market", "Prototype"],
+    cardImage: "/images/projects/safesure-card.jpg",
+    cardDark: true,
     tint: "peach",
+    meta: [
+      { label: "Course", value: "Product Management Essentials, CMU" },
+      { label: "Deliverable", value: "53-page product workbook" },
+      { label: "Date", value: "Dec 2026" },
+    ],
+    sections: [
+      {
+        heading: "Why I built it",
+        blocks: [
+          {
+            type: "p",
+            text: "Older Americans lost about $7.75 billion to fraud in 2025 (FBI IC3), and many of the scams arrive as a plain text message with a link or a file. The people hit hardest often live alone, so there is nobody to ask, \"Is this real?\" before they tap.",
+          },
+          {
+            type: "p",
+            text: "I built SafeSure as the main project for my Product Management Essentials course at Carnegie Mellon University. I wanted to practice taking one real problem from research all the way to a business case, the way a product manager would.",
+          },
+        ],
+      },
+      {
+        heading: "What it is",
+        blocks: [
+          {
+            type: "p",
+            text: "SafeSure is a product concept for an Android app that adds a green, yellow or red banner to any text message that contains a link or a file, inside the Messages app people already use. A one-sentence plain-language explanation tells the person why, and an optional audio read-aloud helps those who find the screen hard to read. There is no second app to learn and no family member needed.",
+          },
+          {
+            type: "image",
+            src: "/images/projects/safesure-grid.jpg",
+            alt: "Four prototype screens: an inbox of suspicious messages, a red 'This looks like a scam' banner on a fake Microsoft alert, the banner on a message with an APK file, and the expanded banner with a one-sentence explanation, Read Aloud and Avoid Link buttons.",
+            width: 1589,
+            height: 1928,
+            caption: "Prototype built in Google AI Studio: from the inbox to the expanded explanation.",
+            dark: true,
+          },
+        ],
+      },
+      {
+        heading: "The product thinking",
+        blocks: [
+          { type: "p", text: "The workbook (53 pages) walks through the full product thinking:" },
+          {
+            type: "list",
+            items: [
+              {
+                lead: "Problem:",
+                text: "isolated, lower-tech-confidence adults 65+ who must decide on their own whether to trust a message. The goal is to cut successful tech-support and installation scams by 50%, which closes about a $520M annual gap.",
+              },
+              { lead: "Market:", text: "22.1M U.S. Android users aged 65+, a $442.67M yearly market." },
+              {
+                lead: "Solution and value:",
+                text: "a prototype, a customer value analysis and a competitive comparison against ScamCheck, Carefull and EverSafe.",
+              },
+              {
+                lead: "Go to market:",
+                text: "a $19.99 yearly subscription with a 30-day free trial, a product-led growth motion, and a Tech Touch engagement model with no customer success managers.",
+              },
+              {
+                lead: "Financial model (2027–2033):",
+                text: "I built the income statement, cash flow statement and the assumptions behind them in Excel. The plan needs $6.6M of funding and earns its first profit in 2031. Gross margin is 83.8% and net margin is 34.7% by 2033.",
+              },
+              {
+                lead: "The honest result:",
+                text: "the seven-year ROI is −30.1%, against a 40% target. So my executive recommendation was not to invest as planned, and I explained what would have to change: a lower build cost or faster customer growth.",
+              },
+            ],
+          },
+          {
+            type: "image",
+            src: "/images/projects/safesure-matrix.jpg",
+            alt: "Competitive comparison matrix of SafeSure against ScamCheck, Carefull/EverSafe, call and text blockers, and asking family, across six capabilities and price.",
+            width: 1961,
+            height: 1139,
+            caption: "SafeSure compared with the next-best alternatives for the target customer.",
+          },
+        ],
+      },
+      {
+        heading: "Tools",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              {
+                lead: "Excel:",
+                text: "a three-year-plus financial model with formulas and no hard-coded numbers: income statement, cash flow statement and funding.",
+              },
+              {
+                lead: "EstiMate (course product estimation tool):",
+                text: "development time, R&D and running cost estimates.",
+              },
+              { lead: "Google AI Studio:", text: "I built a working prototype of the banner and recorded a demo." },
+              {
+                lead: "Google Slides and Docs:",
+                text: "the demo slides, the product workbook and the executive summary.",
+              },
+              {
+                lead: "Market and benchmark sources:",
+                text: "FBI IC3, U.S. Census, AARP, BenchmarkIT, NYU Stern, SaaS Capital, High Alpha and OpenView.",
+              },
+              {
+                lead: "Frameworks from the course:",
+                text: "customer personas, a value scorecard, a 2×2 positioning map, a press release and FAQ (PRFAQ), and a product data sheet.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "kalshi",
+    title: "Kalshi: pricing a two-sided market",
+    tagline: "Economic analysis · Carnegie Mellon",
+    overview: "Economic analysis and product strategy, with an interactive fee calculator.",
+    tags: ["Pricing", "Platform economics", "Product strategy"],
+    tint: "leaves",
+    customPage: true,
   },
   {
     slug: "edubot",
@@ -185,20 +435,12 @@ export const projects: Project[] = [
     tagline: "Full-stack · Recommendation chatbot",
     overview:
       "A chatbot that recommends universities based on a student's qualifications and interests. A Pandas filtering and ranking engine matches 200+ university records across 6 academic streams by qualification, stream and location, served through a Flask backend and a JavaScript chat interface.",
-    tools: ["Python", "Flask", "Pandas", "JavaScript"],
-    image: undefined, // TODO: screenshot
-    link: undefined, // TODO: GitHub link
-    tint: "leaves",
-  },
-  {
-    slug: "economic-analysis",
-    title: "Economic Analysis",
-    tagline: "Carnegie Mellon",
-    overview: "Details coming soon.", // TODO: 50-word overview
-    tools: [],
+    tags: ["Python", "Flask", "Pandas", "JavaScript"],
     tint: "bumblebee",
   },
 ];
+
+export const hasCaseStudy = (p: Project) => Boolean(p.sections?.length || p.customPage);
 
 export const leadership = [
   {
@@ -213,8 +455,7 @@ export const leadership = [
     title: "SheClan",
     org: "Online community",
     dates: "", // TODO: years
-    // TODO: confirm numbers (docx mentions both a team of 50 and 200+ members)
-    text: "Started during lockdown as a space for women to talk about health, education and shared experiences. Hosted sessions with health professionals and peer discussions, and grew to 200+ members.",
+    text: "Started during lockdown as an online space for women to talk about health, education and shared experiences. I recruited a team of 50, hosted sessions with health professionals and ran peer discussions, and the community grew to 200+ members.",
   },
   {
     label: "Founder",
@@ -226,9 +467,9 @@ export const leadership = [
 ];
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Leadership", href: "#leadership" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Leadership", href: "/#leadership" },
+  { label: "Contact", href: "/#contact" },
 ];

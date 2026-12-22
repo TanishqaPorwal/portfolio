@@ -15,9 +15,19 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 // Stagger index for reveal/rise animations.
 export const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Eyebrow({
+  children,
+  className = "",
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
-    <p className={`font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint ${className}`}>{children}</p>
+    <p className={`font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint ${className}`} style={style}>
+      {children}
+    </p>
   );
 }
 
