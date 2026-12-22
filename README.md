@@ -1,19 +1,27 @@
-# Portfolio
+# Tanishqa Porwal: portfolio
 
-A responsive, dependency-free portfolio website for Tanishqa Porwal.
+Personal site built with Next.js (App Router) and Tailwind CSS v4. Deployed on Vercel.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve the folder with:
-
 ```sh
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
+Then open http://localhost:3000.
 
-## Validation
+## Edit content
+
+All text lives in `content/site.ts`. Search for `TODO` to find placeholders that still need real content.
+
+- Project screenshots go in `public/images/projects/`; set the `image` field on the project, e.g. `"/images/projects/safesure.png"`.
+- The résumé is `public/resume.pdf`.
+- Colours, fonts and motion are in `app/globals.css`.
+
+## Checks
 
 ```sh
-python3 -m unittest discover -s tests -v
+npm run lint
+npm run build
 ```

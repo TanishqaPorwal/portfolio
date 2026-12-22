@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
-  <rect width="800" height="560" fill="#9bc7ff"/>
-  <path d="M70 420 C180 150 620 150 730 420" fill="none" stroke="#10151f" stroke-width="22"/>
-  <circle cx="400" cy="285" r="115" fill="#c8ff57" stroke="#10151f" stroke-width="16"/>
-  <path d="M340 286l38 38 80-89" fill="none" stroke="#10151f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="400" y="455" text-anchor="middle" fill="#10151f" font-family="Arial, sans-serif" font-size="48" font-weight="700">SAFESURE</text>
-</svg>
