@@ -159,8 +159,9 @@ export const projects: Project[] = [
     tagline: "AI product · Solo build",
     overview:
       "An AI tool that turns an incident Slack thread into a structured postmortem draft that cites its sources and flags an unconfirmed root cause instead of guessing. A second part mines past postmortems for recurring causes, so engineering leaders can see where reliability work will pay off most.",
-    why: undefined, // TODO: why I built it
-    tools: ["Python", "Streamlit", "LLMs", "LLM evals"],
+    // Drafted from docs/PRD.md in the postmortem-ai repo. TODO: confirm wording.
+    why: "Postmortems get written after the incident, when responders have moved on, by scrolling back through hundreds of Slack messages full of early wrong guesses. A generic AI summary makes that worse, because it sounds confident even when the facts are unclear. I wanted a drafter whose every claim can be checked against its source.",
+    tools: ["Python", "Claude API", "Streamlit", "Pandas", "Plotly"],
     image: undefined, // TODO: screenshot in /public/images/projects/
     link: { label: "GitHub", href: "https://github.com/TanishqaPorwal/postmortem-ai" },
     status: "In progress",
