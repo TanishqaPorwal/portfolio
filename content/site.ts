@@ -6,11 +6,8 @@ export type Tint = "peach" | "jitterbug" | "leaves" | "bumblebee";
 
 export const profile = {
   name: "Tanishqa Porwal",
-  roles: ["Technical Product Manager", "Software Engineer", "Forward Deployed Engineer"],
-  subline: ["Carnegie Mellon MISM '27", "Ex-TCS", "Pittsburgh, PA"],
   intro:
     "I'm a Master's student in Information Systems Management at Carnegie Mellon University. Before that, I spent 2.5 years as a software developer at Tata Consultancy Services, shipping security and platform migrations for enterprise apps and working directly with the people who use them.",
-  availability: "Open to summer internships · May 2027",
   // TODO: confirm which email to show (gmail or andrew.cmu.edu)
   email: "tanishqaporwal12@gmail.com",
   linkedin: "https://www.linkedin.com/in/tanishqa-porwal-12p/",
@@ -102,24 +99,6 @@ export const skills = {
   practices: [
     "Agile/Scrum", "PRD Writing", "User Stories", "Product Roadmapping", "Competitive Analysis",
     "A/B Testing", "TAM Estimation", "Market Research", "Stakeholder Management", "REST APIs", "System Design",
-  ],
-  // "Skills by role" cards under the banner: what each role draws on, and where I used it.
-  byRole: [
-    {
-      role: "Technical Product Manager",
-      skills: ["Agile/Scrum", "User Stories", "PRD Writing", "Roadmapping", "TAM Estimation", "Competitive Analysis"],
-      where: "Ran Scrum for a 6-person team at TCS. Took SafeSure from customer research to a full business case.",
-    },
-    {
-      role: "Software Engineer",
-      skills: ["Java 17", "Spring Boot", "Python", "SQL", "REST APIs", "Git", "Jenkins"],
-      where: "Led the Java 17 and OpenSAML migrations at TCS. Building Postmortem-ai with Python and the Claude API.",
-    },
-    {
-      role: "Forward Deployed Engineer",
-      skills: ["Stakeholder Management", "Requirements", "AWS", "Docker", "Blue-green Deployments", "System Design"],
-      where: "Built record search and the Familiarization Report with Company Secretaries. Shipped zero-downtime releases on AWS at AIT Global.",
-    },
   ],
   certifications: [
     "Introduction to UX Design", "SQL for Data Science (UC Davis)",
@@ -484,26 +463,41 @@ export const projects: Project[] = [
 
 export const hasCaseStudy = (p: Project) => Boolean(p.sections?.length || p.customPage);
 
-export const leadership = [
+export type SocialLink = { kind: "instagram" | "youtube"; href: string; label: string };
+
+export const leadership: {
+  label: string;
+  title: string;
+  org: string;
+  dates: string;
+  text: string;
+  links: SocialLink[];
+}[] = [
   {
     label: "Founding lead",
     title: "Google Developer Student Clubs",
     org: "Medi-Caps University",
-    dates: "2021 – 2022",
+    dates: "Jul 2021 – 2022",
+    links: [
+      { kind: "instagram", href: "https://www.instagram.com/gdg_medicaps/", label: "GDG Medi-Caps on Instagram" },
+      { kind: "youtube", href: "https://www.youtube.com/channel/UCfRlm-qlPIv7GnCCLDFGYCw", label: "GDG Medi-Caps on YouTube" },
+    ],
     text: "Selected as one of 300 founding leads in India to start the chapter at my university. Recruited and mentored a 40+ member team and ran 10+ technical events across colleges, including Nakshatra, a hackathon my team of 75+ students ran end to end: website, programme, funding and coordination with the college.",
   },
   {
     label: "Founder",
     title: "SheClan",
     org: "Online community",
-    dates: "", // TODO: years
+    dates: "May 2020 – Jul 2021",
+    links: [{ kind: "instagram", href: "https://www.instagram.com/sheclan20/", label: "SheClan on Instagram" }],
     text: "Started during lockdown as an online space for women to talk about health, education and shared experiences. I recruited a team of 50, hosted sessions with health professionals and ran peer discussions, and the community grew to 200+ members.",
   },
   {
     label: "Founder",
     title: "IndoreReads",
     org: "Indore, India",
-    dates: "", // TODO: years
+    dates: "Since May 2023",
+    links: [{ kind: "instagram", href: "https://www.instagram.com/indorereads/", label: "IndoreReads on Instagram" }],
     text: "A silent reading group that meets in parks and other natural spaces, where people read together, slow down and get to know others nearby.",
   },
 ];

@@ -10,23 +10,13 @@ const links = [
 
 export default function Hero() {
   return (
-    <section id="top" className="pt-12 pb-24 md:pt-20 md:pb-32">
+    <section id="top" className="pt-12 pb-14 md:pt-20 md:pb-16">
       <Container className="grid items-center gap-12 md:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] md:gap-16">
-        {/* Left: availability, name, roles, intro, links */}
+        {/* Left: name, intro, links */}
         <div>
-          <p
-            className="rise inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3.5 py-1.5 font-mono text-[11px] whitespace-nowrap uppercase tracking-[0.08em] text-ink-soft sm:tracking-[0.14em]"
-            style={stagger(0)}
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-mandarin opacity-50" />
-              <span className="relative inline-flex size-2 rounded-full bg-mandarin" />
-            </span>
-            {profile.availability}
-          </p>
 
           <h1
-            className="rise mt-7 font-serif text-5xl font-medium leading-[1.08] tracking-tight text-ink sm:text-6xl md:text-7xl"
+            className="rise font-serif text-5xl font-medium leading-[1.08] tracking-tight text-ink sm:text-6xl md:text-7xl"
             style={stagger(1)}
           >
             <span className="name-highlight">
@@ -35,30 +25,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <ul
-            aria-label="Roles"
-            className="rise mt-6 flex flex-wrap gap-x-2.5 gap-y-1 text-lg font-medium leading-snug text-ink md:text-xl"
-            style={stagger(2)}
-          >
-            {profile.roles.map((r, i) => (
-              <li key={r} className="flex gap-2">
-                {r}
-                {i < profile.roles.length - 1 && (
-                  <span aria-hidden className="text-green">
-                    ·
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p
-            className="rise mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint"
-            style={stagger(3)}
-          >
-            {profile.subline.join("  ·  ")}
-          </p>
-
-          <p className="rise mt-8 max-w-xl text-[17px] leading-relaxed text-ink-soft md:text-lg" style={stagger(4)}>
+          <p className="rise mt-7 max-w-xl text-[17px] leading-relaxed text-ink-soft md:text-lg" style={stagger(4)}>
             {profile.intro}
           </p>
 

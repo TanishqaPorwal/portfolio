@@ -4,7 +4,7 @@ import { Container, Eyebrow, SectionHeader, stagger } from "./ui";
 
 export default function Education() {
   return (
-    <section id="education" className="border-t border-line py-24 md:py-32">
+    <section id="education" className="border-t border-line pt-14 pb-24 md:pt-16 md:pb-28">
       <Container>
         <SectionHeader label="Education" />
 

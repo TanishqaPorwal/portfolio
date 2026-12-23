@@ -1,48 +1,60 @@
 import { profile } from "@/content/site";
+import ContactForm from "./ContactForm";
 import CopyEmail from "./CopyEmail";
-import { ArrowLink, Container, Eyebrow, SectionHeader } from "./ui";
+import { Container, Eyebrow, SectionHeader } from "./ui";
+
+const row = "flex items-center justify-between gap-4 border-b border-line py-4";
 
 export default function Contact() {
   return (
     <section id="contact" className="border-t border-line py-24 md:py-32">
       <Container>
         <SectionHeader
-          label="Contact"
-          sub="For product, engineering or forward deployed roles, email is the fastest way to reach me."
+          label="Let’s connect"
+          sub="Hiring for a summer 2027 internship, or curious about one of the projects? Send a note and I'll get back to you."
+          className="mb-10"
         />
 
-        <div className="grid gap-10 md:grid-cols-2" data-reveal>
-          <div>
-            <a
-              href={`mailto:${profile.email}?subject=Hello%20Tanishqa`}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] text-bg transition-[transform,background-color,gap] duration-150 hover:-translate-y-0.5 hover:gap-3 hover:bg-green-ink"
-            >
-              Send a note <span aria-hidden>→</span>
-            </a>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
-              Opens your email app
-            </p>
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-0" data-reveal>
+          <div className="md:pr-12">
+            <ContactForm email={profile.email} />
           </div>
 
-          <div>
-            <Eyebrow className="mb-3">Or reach me directly</Eyebrow>
-            <div className="flex flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-green">
-                {profile.email}
-              </a>
-              <CopyEmail email={profile.email} />
-            </div>
-            <div className="mt-5 flex flex-wrap gap-6">
-              <ArrowLink href={profile.linkedin} external>
-                LinkedIn
-              </ArrowLink>
-              <ArrowLink href={profile.github} external>
-                GitHub
-              </ArrowLink>
-              <ArrowLink href={profile.resume} external>
-                Résumé
-              </ArrowLink>
-            </div>
+          <div className="md:border-l md:border-line md:pl-12">
+            <Eyebrow className="mb-2 text-green-ink">Or reach me directly</Eyebrow>
+            <ul>
+              <li className={row}>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="min-w-0 truncate font-mono text-[15px] text-ink hover:text-green-ink"
+                >
+                  {profile.email}
+                </a>
+                <CopyEmail email={profile.email} />
+              </li>
+              {[
+                { label: "LinkedIn", href: profile.linkedin },
+                { label: "GitHub", href: profile.github },
+                { label: "Résumé", href: profile.resume },
+              ].map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${row} group font-mono text-[15px] text-ink hover:text-green-ink`}
+                  >
+                    {l.label}
+                    <span
+                      aria-hidden
+                      className="text-mandarin transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    >
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>
