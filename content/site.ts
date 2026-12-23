@@ -6,11 +6,11 @@ export type Tint = "peach" | "jitterbug" | "leaves" | "bumblebee";
 
 export const profile = {
   name: "Tanishqa Porwal",
-  roles: ["Product Manager", "Software Engineer", "Forward Deployed Engineer"],
+  roles: ["Technical Product Manager", "Software Engineer", "Forward Deployed Engineer"],
   subline: ["Carnegie Mellon MISM '27", "Ex-TCS", "Pittsburgh, PA"],
   intro:
-    "Software developer with 2.5 years at Tata Consultancy Services, shipping security and platform migrations for 500+ enterprise users and working directly with the stakeholders who rely on them. Now studying product management at Carnegie Mellon.",
-  availability: "Open to PM, SWE and FDE roles",
+    "I'm a Master's student in Information Systems Management at Carnegie Mellon University. Before that, I spent 2.5 years as a software developer at Tata Consultancy Services, shipping security and platform migrations for enterprise apps and working directly with the people who use them.",
+  availability: "Open to summer internships · May 2027",
   // TODO: confirm which email to show (gmail or andrew.cmu.edu)
   email: "tanishqaporwal12@gmail.com",
   linkedin: "https://www.linkedin.com/in/tanishqa-porwal-12p/",
@@ -19,46 +19,48 @@ export const profile = {
   location: "Pittsburgh, PA",
 };
 
-export const stats = [
-  { value: 700, suffix: "+", label: "Users on secured releases", source: "TCS · Java 17 migration" },
-  { value: 50, suffix: "+", label: "High-severity vulnerabilities fixed", source: "TCS · 9 applications" },
-  { value: 40, suffix: "%", label: "Less manual reporting time", source: "TCS · Familiarization Report" },
-];
-
-export const about = {
-  tracks: [
-    {
-      verb: "Product",
-      text: "Scrum, user stories, PRDs and success metrics, most recently for SafeSure.",
-      href: "/#projects",
-    },
-    {
-      verb: "Engineering",
-      text: "Java 17, OpenSAML and authentication migrations across enterprise apps.",
-      href: "/#experience",
-    },
-    {
-      verb: "Forward deployed",
-      text: "Stakeholder requests turned into shipped fixes, like faster record search for Company Secretaries.",
-      href: "/#experience",
-    },
-  ],
-  paragraphs: [
-    "At Tata Consultancy Services I worked on BoardApp and the applications around it, used by executives and Company Secretaries to run board meetings. Most of my work sat between users and engineers: turning stakeholder requests into user stories, running sprints for a six-person team, and shipping migrations without downtime.",
-    "I'm now doing a Master of Information Systems Management at Carnegie Mellon, with coursework in product management, databases, economics and negotiation.",
-  ],
+export type Education = {
+  school: string;
+  logo: string;
+  degree: string;
+  location: string;
+  dates: string;
+  highlights: string[];
+  coursework?: { term: string; courses: string[] }[];
 };
 
-export const education = [
+export const education: Education[] = [
   {
     school: "Carnegie Mellon University",
     logo: "/logos/cmu-logo.png",
     degree: "MS in Information Systems Management",
     location: "Pittsburgh, USA",
     dates: "Aug 2026 – Dec 2027",
-    highlights: [
-      "25% merit scholarship",
-      "Coursework: Product Management, Database Management, Python, Economic Analysis, Negotiation, Statistics",
+    highlights: ["25% merit scholarship"],
+    coursework: [
+      {
+        term: "Fall 2026",
+        courses: [
+          "Python for Software Development",
+          "Product Management Essentials I",
+          "Product Management Essentials II",
+          "Statistics for IT Managers",
+          "Database Management",
+          "Negotiation",
+          "Economic Analysis",
+        ],
+      },
+      {
+        term: "Spring 2027",
+        courses: [
+          "A/B Testing, Design and Analysis",
+          "Machine Learning in Production",
+          "Decision Making Under Uncertainty",
+          "Tech Strategy and Governance",
+          "Distributed Systems for Information System Management",
+          "Communicating with Data",
+        ],
+      },
     ],
   },
   {
@@ -71,38 +73,54 @@ export const education = [
   },
 ];
 
-export const skills = [
-  {
-    label: "Product & Process",
-    items: [
-      "Agile/Scrum", "Jira", "Confluence", "PRD Writing", "Competitive Analysis", "A/B Testing",
-      "Stakeholder Management", "TAM Estimation", "Market Research", "User Stories", "Product Roadmapping",
-    ],
-  },
-  {
-    label: "Technical",
-    items: ["Python", "Java", "Spring Boot", "JavaScript", "Jenkins", "AWS", "Git", "REST APIs", "System Design"],
-  },
-  {
-    label: "Data & Design",
-    items: ["SQL", "PostgreSQL", "Oracle DB", "Figma", "Canva", "Excel", "Power BI"],
-  },
-  {
-    label: "Certifications",
-    items: [
-      "Introduction to UX Design", "SQL for Data Science (UC Davis)",
-      "AWS Cloud Practitioner Essentials", "Microsoft Azure AZ-900",
-    ],
-  },
-];
+// Skills banner. `icon` is a Simple Icons slug (see components/Skills.tsx);
+// leave it out for tools whose logo isn't available, and the name shows alone.
+export const skills = {
+  tools: [
+    { name: "Python", icon: "python" },
+    { name: "Java" },
+    { name: "Spring Boot", icon: "springboot" },
+    { name: "JavaScript", icon: "javascript" },
+    { name: "SQL" },
+    { name: "PostgreSQL", icon: "postgresql" },
+    { name: "Oracle DB" },
+    { name: "AWS" },
+    { name: "Jenkins", icon: "jenkins" },
+    { name: "Git", icon: "git" },
+    { name: "Docker", icon: "docker" },
+    { name: "Flask", icon: "flask" },
+    { name: "pandas", icon: "pandas" },
+    { name: "Streamlit", icon: "streamlit" },
+    { name: "Claude API", icon: "claude" },
+    { name: "Jira", icon: "jira" },
+    { name: "Confluence", icon: "confluence" },
+    { name: "Figma", icon: "figma" },
+    { name: "Canva" },
+    { name: "Excel" },
+    { name: "Power BI" },
+  ],
+  practices: [
+    "Agile/Scrum", "PRD Writing", "User Stories", "Product Roadmapping", "Competitive Analysis",
+    "A/B Testing", "TAM Estimation", "Market Research", "Stakeholder Management", "REST APIs", "System Design",
+  ],
+  certifications: [
+    "Introduction to UX Design", "SQL for Data Science (UC Davis)",
+    "AWS Cloud Practitioner Essentials", "Microsoft Azure AZ-900",
+  ],
+};
 
+// Experience. `summary` supports two marks: **bold** for the key phrase and
+// [[chip]] for a highlighted number. `bullets` show under "More detail".
 export const experience = [
   {
     company: "Tata Consultancy Services",
     logo: "/logos/tcs-logo.png",
     role: "Software Developer",
+    team: "BoardApp and related apps",
     dates: "Dec 2024 – Jun 2026",
     location: "India",
+    summary:
+      "Led the **OpenSAML 2.x to 5.x migration** across 5 applications serving [[500+]] users, and ran the **Java 17 migration** with zero-downtime releases. Facilitated Scrum for a 6-person team and fixed [[50+]] high-severity vulnerabilities ahead of compliance audits.",
     bullets: [
       "Led a team through the OpenSAML 2.x to 5.x migration, removing end-of-life security risk across 5 applications serving 500+ users.",
       "Ran the Java 17 migration across two core applications with SIT/UAT testing and zero-downtime releases, restoring patch coverage for 700+ users and improving response time by 15%.",
@@ -116,8 +134,11 @@ export const experience = [
     company: "Tata Consultancy Services",
     logo: "/logos/tcs-logo.png",
     role: "Associate Software Developer",
+    team: "BoardApp",
     dates: "Nov 2023 – Nov 2024",
     location: "India",
+    summary:
+      "Moved authentication to an **in-house solution**, cutting latency by [[20%]] and saving $2,000 a year in licensing. Added file-upload threat scanning for 500+ users, and built date-range filtering that cut meeting-record lookup **from 2 minutes to 30 seconds**.",
     bullets: [
       "Moved authentication from a third-party provider to an in-house solution, cutting latency by 20% and saving $2,000 a year in licensing.",
       "Added automated file-upload threat scanning and permission controls to BoardApp, screening 100+ files a month for 500+ users.",
@@ -129,8 +150,11 @@ export const experience = [
     company: "AIT Global Inc",
     logo: "/logos/aitglobal-logo.png",
     role: "Software Developer Intern",
+    team: "Cloud infrastructure",
     dates: "Jan 2023 – Apr 2023",
     location: "India",
+    summary:
+      "Set up **blue-green deployments** on AWS CodePipeline for zero-downtime releases with rollback, and automated Zabbix alerts for uptime, CPU, RAM and disk.",
     bullets: [
       "Monitored cloud infrastructure with Zabbix and set up automated alerts for uptime, CPU, RAM and disk.",
       "Implemented blue-green deployments on AWS CodePipeline for zero-downtime releases with rollback.",
@@ -467,7 +491,7 @@ export const leadership = [
 ];
 
 export const nav = [
-  { label: "About", href: "/#about" },
+  { label: "Education", href: "/#education" },
   { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
   { label: "Leadership", href: "/#leadership" },

@@ -1,71 +1,38 @@
 import Image from "next/image";
-import { profile, stats } from "@/content/site";
-import CountUp from "./CountUp";
+import { profile } from "@/content/site";
 import { Container, stagger } from "./ui";
+
+const links = [
+  { label: "Résumé", href: profile.resume, primary: true },
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "GitHub", href: profile.github },
+];
 
 export default function Hero() {
   return (
-    <section id="top" className="pt-14 pb-24 md:pt-20 md:pb-32">
-      <Container className="grid items-start gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] md:gap-16">
-        {/* Left: photo and actions */}
-        <div className="rise mx-auto w-full max-w-[340px] md:mx-0" style={stagger(0)}>
-          <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-soft">
-            <Image
-              src="/images/headshot.jpg"
-              alt="Tanishqa Porwal"
-              width={900}
-              height={1346}
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 768px) 340px, 90vw"
-              className="aspect-[4/5] h-auto w-full object-cover object-top"
-            />
-          </div>
+    <section id="top" className="pt-12 pb-24 md:pt-20 md:pb-32">
+      <Container className="grid items-center gap-12 md:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] md:gap-16">
+        {/* Left: availability, name, roles, intro, links */}
+        <div>
+          <p
+            className="rise inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3.5 py-1.5 font-mono text-[11px] whitespace-nowrap uppercase tracking-[0.08em] text-ink-soft sm:tracking-[0.14em]"
+            style={stagger(0)}
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-mandarin opacity-50" />
+              <span className="relative inline-flex size-2 rounded-full bg-mandarin" />
+            </span>
+            {profile.availability}
+          </p>
 
-          <div className="mt-6 flex flex-col items-center gap-4">
-            <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-mandarin opacity-50" />
-                <span className="relative inline-flex size-2 rounded-full bg-mandarin" />
-              </span>
-              {profile.availability}
-            </p>
-
-            <a
-              href="#contact"
-              className="rounded-full bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-bg transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-green-ink"
-            >
-              Leave a note
-            </a>
-
-            <ul className="flex gap-5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-              <li>
-                <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                  Résumé
-                </a>
-              </li>
-              <li>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                  GitHub
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Right: name, roles, intro, stats */}
-        <div className="md:pt-6">
           <h1
-            className="rise font-serif text-5xl font-medium leading-[1.02] tracking-tight text-ink sm:text-6xl md:text-7xl"
+            className="rise mt-7 font-serif text-5xl font-medium leading-[1.08] tracking-tight text-ink sm:text-6xl md:text-7xl"
             style={stagger(1)}
           >
-            {profile.name}
-            <span className="text-green">.</span>
+            <span className="name-highlight">
+              {profile.name}
+              <span className="text-green">.</span>
+            </span>
           </h1>
 
           <ul
@@ -75,12 +42,12 @@ export default function Hero() {
           >
             {profile.roles.map((r, i) => (
               <li key={r} className="flex gap-2">
-                {i > 0 && (
+                {r}
+                {i < profile.roles.length - 1 && (
                   <span aria-hidden className="text-green">
                     ·
                   </span>
                 )}
-                {r}
               </li>
             ))}
           </ul>
@@ -91,27 +58,49 @@ export default function Hero() {
             {profile.subline.join("  ·  ")}
           </p>
 
-          <p className="rise mt-8 max-w-xl text-[17px] leading-relaxed text-ink-soft" style={stagger(4)}>
+          <p className="rise mt-8 max-w-xl text-[17px] leading-relaxed text-ink-soft md:text-lg" style={stagger(4)}>
             {profile.intro}
           </p>
 
-          <div className="rise mt-12 border-t border-ink pt-8" style={stagger(5)}>
-            <dl className="grid gap-8 sm:grid-cols-3">
-              {stats.map((s) => (
-                <div key={s.label} className="group">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-mono text-4xl tracking-tight text-ink transition-colors duration-200 group-hover:text-mandarin">
-                    <CountUp value={s.value} suffix={s.suffix} />
-                  </dd>
-                  <dd aria-hidden className="mt-2 text-sm font-medium text-ink">
-                    {s.label}
-                  </dd>
-                  <dd className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
-                    {s.source}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <ul className="rise mt-10 flex flex-wrap gap-3" style={stagger(5)}>
+            {links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] transition-[transform,background-color,border-color,color] duration-150 hover:-translate-y-0.5 ${
+                    l.primary
+                      ? "bg-ink text-bg hover:bg-green-ink"
+                      : "border border-ink/80 bg-surface text-ink hover:border-green-ink hover:text-green-ink"
+                  }`}
+                >
+                  {l.label}
+                  <span aria-hidden className={l.primary ? "text-bumblebee" : "text-mandarin"}>
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Right: photo. Shown first on small screens. */}
+        <div
+          className="rise order-first mx-auto w-full max-w-[260px] md:order-none md:max-w-[360px]"
+          style={stagger(1)}
+        >
+          <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-soft">
+            <Image
+              src="/images/headshot.jpg"
+              alt="Tanishqa Porwal"
+              width={900}
+              height={1346}
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 768px) 360px, 260px"
+              className="aspect-[4/5] h-auto w-full object-cover object-top"
+            />
           </div>
         </div>
       </Container>
