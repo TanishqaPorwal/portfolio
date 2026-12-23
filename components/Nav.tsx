@@ -55,19 +55,19 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1040px] items-center justify-between px-6">
-        <Link href="/" className="font-mono text-sm font-medium tracking-tight text-ink">
+        <Link href="/" className="font-mono text-xs tracking-tight text-ink-faint transition-colors hover:text-ink">
           tanishqa<span className="text-green">.</span>porwal
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex gap-8">
+          <ul className="flex items-center gap-1 rounded-full border border-line bg-surface/80 p-1 shadow-soft">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   aria-current={active === item.href ? "location" : undefined}
-                  className={`font-mono text-xs uppercase tracking-[0.16em] transition-colors duration-150 hover:text-ink ${
-                    active === item.href ? "text-green-ink" : "text-ink-soft"
+                  className={`block rounded-full px-4 py-1.5 text-[15px] font-medium transition-colors duration-150 ${
+                    active === item.href ? "bg-jitterbug text-ink" : "text-ink hover:bg-bg"
                   }`}
                 >
                   {item.label}
@@ -79,7 +79,7 @@ export default function Nav() {
 
         <button
           type="button"
-          className="font-mono text-xs uppercase tracking-[0.16em] text-ink-soft md:hidden"
+          className="rounded-full border border-line bg-surface px-4 py-1.5 text-[15px] font-medium text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
@@ -96,7 +96,7 @@ export default function Nav() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-ink-soft hover:text-ink"
+                  className="block py-2.5 text-base font-medium text-ink hover:text-green-ink"
                 >
                   {item.label}
                 </a>

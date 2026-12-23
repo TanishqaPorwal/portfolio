@@ -16,7 +16,7 @@ import {
   siStreamlit,
 } from "simple-icons";
 import { skills } from "@/content/site";
-import { Container, Eyebrow } from "./ui";
+import { Container, SectionHeader, cardClass, stagger } from "./ui";
 
 // Logos from Simple Icons (CC0). Brands that ask Simple Icons not to host
 // their logo (Java, AWS, Oracle, Microsoft, Canva) show as a name only.
@@ -71,11 +71,9 @@ function Marquee({ children, reverse = false, label }: { children: React.ReactNo
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="border-t border-line py-16 md:py-20">
-      <Container className="mb-8">
-        <Eyebrow>
-          <span id="skills-heading">Skills and tools</span>
-        </Eyebrow>
+    <section id="skills" aria-labelledby="skills-heading" className="border-t border-line py-24 md:py-32">
+      <Container>
+        <SectionHeader id="skills-heading" label="Skills and tools" className="mb-10" />
       </Container>
 
       <div className="space-y-3">
@@ -102,11 +100,30 @@ export default function Skills() {
         </Marquee>
       </div>
 
-      <Container className="mt-8">
-        <p className="text-[15px] leading-relaxed text-ink-soft">
-          <span className="mr-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">Certifications</span>
-          {skills.certifications.join(" · ")}
-        </p>
+      <Container className="mt-14">
+        <ul className="grid gap-5 md:grid-cols-3">
+          {skills.byRole.map((r, i) => (
+            <li key={r.role} data-reveal style={stagger(i)} className={`${cardClass} flex flex-col p-6`}>
+              <h3 className="font-serif text-[22px] font-medium leading-tight tracking-tight text-ink">{r.role}</h3>
+              <ul aria-label={`${r.role} skills`} className="mt-4 flex flex-wrap gap-1.5">
+                {r.skills.map((sk) => (
+                  <li
+                    key={sk}
+                    className="rounded-full border border-line bg-bg px-2.5 py-1 font-mono text-[11px] tracking-wide text-ink-soft"
+                  >
+                    {sk}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-line pt-4 text-[15px] leading-relaxed text-ink-soft">
+                <span className="mb-1 block font-mono text-[11px] uppercase tracking-[0.14em] text-green-ink">
+                  Where I used it
+                </span>
+                {r.where}
+              </p>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

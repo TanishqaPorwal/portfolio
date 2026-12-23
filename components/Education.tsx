@@ -6,11 +6,7 @@ export default function Education() {
   return (
     <section id="education" className="border-t border-line py-24 md:py-32">
       <Container>
-        <SectionHeader
-          index="01"
-          label="Education"
-          sub="Information Systems Management at Carnegie Mellon, after a computer science degree at Medi-Caps."
-        />
+        <SectionHeader label="Education" />
 
         <ol className="divide-y divide-line border-t border-ink">
           {education.map((e, i) => (

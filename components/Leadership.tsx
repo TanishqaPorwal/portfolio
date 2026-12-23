@@ -5,7 +5,7 @@ export default function Leadership() {
   return (
     <section id="leadership" className="border-t border-line py-24 md:py-32">
       <Container>
-        <SectionHeader index="04" label="Leadership" sub="Communities I started or led." />
+        <SectionHeader label="Leadership" sub="Communities I started or led." />
         <ul className="grid gap-6 md:grid-cols-3">
           {leadership.map((l, i) => (
             <li key={l.title} data-reveal style={stagger(i)}>

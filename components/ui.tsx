@@ -31,13 +31,20 @@ export function Eyebrow({
   );
 }
 
-export function SectionHeader({ index, label, sub }: { index: string; label: string; sub?: string }) {
+export function SectionHeader({
+  label,
+  sub,
+  id,
+  className = "mb-12",
+}: {
+  label: string;
+  sub?: string;
+  id?: string;
+  className?: string;
+}) {
   return (
-    <header className="mb-12" data-reveal>
-      <Eyebrow className="mb-4">
-        {index} · {label}
-      </Eyebrow>
-      <h2 className="font-serif text-4xl font-medium tracking-tight text-ink md:text-5xl">
+    <header className={className} data-reveal>
+      <h2 id={id} className="font-serif text-4xl font-medium tracking-tight text-ink md:text-5xl">
         {label}
         <span className="text-green">.</span>
       </h2>

@@ -7,7 +7,6 @@ export default function Contact() {
     <section id="contact" className="border-t border-line py-24 md:py-32">
       <Container>
         <SectionHeader
-          index="05"
           label="Contact"
           sub="For product, engineering or forward deployed roles, email is the fastest way to reach me."
         />

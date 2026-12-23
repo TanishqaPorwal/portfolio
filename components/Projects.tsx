@@ -96,7 +96,6 @@ export default function Projects() {
     <section id="projects" className="border-t border-line py-24 md:py-32">
       <Container>
         <SectionHeader
-          index="03"
           label="Projects"
           sub="Product work at Carnegie Mellon and things I've built on my own."
         />

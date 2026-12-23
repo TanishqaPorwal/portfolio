@@ -37,7 +37,7 @@ export default function Hero() {
 
           <ul
             aria-label="Roles"
-            className="rise mt-6 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-ink lg:text-[13px]"
+            className="rise mt-6 flex flex-wrap gap-x-2.5 gap-y-1 text-lg font-medium leading-snug text-ink md:text-xl"
             style={stagger(2)}
           >
             {profile.roles.map((r, i) => (

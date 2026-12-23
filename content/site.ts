@@ -103,6 +103,24 @@ export const skills = {
     "Agile/Scrum", "PRD Writing", "User Stories", "Product Roadmapping", "Competitive Analysis",
     "A/B Testing", "TAM Estimation", "Market Research", "Stakeholder Management", "REST APIs", "System Design",
   ],
+  // "Skills by role" cards under the banner: what each role draws on, and where I used it.
+  byRole: [
+    {
+      role: "Technical Product Manager",
+      skills: ["Agile/Scrum", "User Stories", "PRD Writing", "Roadmapping", "TAM Estimation", "Competitive Analysis"],
+      where: "Ran Scrum for a 6-person team at TCS. Took SafeSure from customer research to a full business case.",
+    },
+    {
+      role: "Software Engineer",
+      skills: ["Java 17", "Spring Boot", "Python", "SQL", "REST APIs", "Git", "Jenkins"],
+      where: "Led the Java 17 and OpenSAML migrations at TCS. Building Postmortem-ai with Python and the Claude API.",
+    },
+    {
+      role: "Forward Deployed Engineer",
+      skills: ["Stakeholder Management", "Requirements", "AWS", "Docker", "Blue-green Deployments", "System Design"],
+      where: "Built record search and the Familiarization Report with Company Secretaries. Shipped zero-downtime releases on AWS at AIT Global.",
+    },
+  ],
   certifications: [
     "Introduction to UX Design", "SQL for Data Science (UC Davis)",
     "AWS Cloud Practitioner Essentials", "Microsoft Azure AZ-900",
@@ -110,7 +128,7 @@ export const skills = {
 };
 
 // Experience. `summary` supports two marks: **bold** for the key phrase and
-// [[chip]] for a highlighted number. `bullets` show under "More detail".
+// [[chip]] for a highlighted number. `bullets` are the full résumé points (not shown on the page).
 export const experience = [
   {
     company: "Tata Consultancy Services",
